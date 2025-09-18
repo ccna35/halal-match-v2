@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 import express from "express";
 import http from "http";
@@ -9,6 +8,8 @@ import authRouter from "./routes/auth";
 import usersRouter from "./routes/users";
 import matchRoutes from "./routes/match";
 import messageRoutes from "./routes/messages";
+import profilesRoutes from "./routes/profiles";
+import notificationsRouter from "./routes/notifications";
 
 const app = express();
 app.use(express.json());
@@ -24,6 +25,8 @@ const { notifyUser } = initSocket(server);
 
 app.use("/match", matchRoutes(notifyUser));
 app.use("/messages", messageRoutes(notifyUser));
+app.use("/profiles", profilesRoutes(notifyUser));
+app.use("/notifications", notificationsRouter);
 
 const port = Number(process.env.PORT || 4000);
 server.listen(port, () => {
